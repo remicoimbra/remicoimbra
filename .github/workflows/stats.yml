@@ -1,0 +1,42 @@
+# Régénère les cartes de statistiques chaque lundi.
+# Le secret STATS_TOKEN est un jeton en lecture seule (Contents + Metadata) :
+# le jeton fourni par GitHub Actions ne voit pas les autres dépôts privés.
+name: Statistiques
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      JETON_PRESENT: ${{ secrets.STATS_TOKEN != '' }}
+    steps:
+      - name: Jeton absent
+        if: env.JETON_PRESENT != 'true'
+        run: echo "::warning::Secret STATS_TOKEN absent, les cartes ne sont pas mises a jour."
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.JETON_PRESENT == 'true'
+
+      - name: Cartes
+        if: env.JETON_PRESENT == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.STATS_TOKEN }}
+        run: node scripts/stats.mjs
+
+      - name: Publication
+        if: env.JETON_PRESENT == 'true'
+        run: |
+          git add assets
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Statistiques à jour"
+          git push
