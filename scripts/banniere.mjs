@@ -89,8 +89,6 @@ ecrire('banniere', b);
 for (const [nom, libelle] of [
   ['portfolio', 'Portfolio'],
   ['linkedin', 'LinkedIn'],
-  ['youtube', 'YouTube'],
-  ['wca', 'Speedcubing'],
 ]) {
   const larg = Math.round(new Dessin(0, 0, '').largeur(libelle, 16) + 72);
   const d = new Dessin(larg, 44, libelle);

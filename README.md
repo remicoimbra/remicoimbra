@@ -7,8 +7,6 @@ Je suis étudiant en BUT MMI à l'IUT de Troyes et je développe des application
 <p>
   <a href="https://remicoimbra.fr"><img src="assets/lien-portfolio.svg" height="40" alt="Portfolio"></a>
   <a href="https://www.linkedin.com/in/remicoimbra/"><img src="assets/lien-linkedin.svg" height="40" alt="LinkedIn"></a>
-  <a href="https://www.youtube.com/@remicoimbra"><img src="assets/lien-youtube.svg" height="40" alt="YouTube"></a>
-  <a href="https://www.worldcubeassociation.org/persons/2022COIM02"><img src="assets/lien-wca.svg" height="40" alt="Profil de speedcubing (World Cube Association)"></a>
 </p>
 
 ## 01 // Projets
